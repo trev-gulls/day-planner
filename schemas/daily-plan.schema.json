@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://day-planner/schemas/daily-plan.schema.json",
+  "title": "Daily Plan",
+  "description": "Schema for a daily planning document",
+  "type": "object",
+  "required": ["date", "createdAt", "updatedAt", "planningComplete", "tasks"],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date of this plan (YYYY-MM-DD)"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this plan was created"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this plan was last updated"
+    },
+    "planningComplete": {
+      "type": "boolean",
+      "description": "Whether the morning planning session is complete"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/task"
+      },
+      "description": "List of tasks/goals for the day"
+    },
+    "notes": {
+      "type": "string",
+      "description": "General notes for the day"
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "required": ["id", "title", "status", "priority", "createdAt", "updatedAt"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Unique identifier for the task"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Brief title of the task/goal"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Detailed notes about the task"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in-progress", "completed", "deferred"],
+          "description": "Current status of the task"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "Priority level"
+        },
+        "timeEstimate": {
+          "type": "string",
+          "description": "Estimated time to complete (e.g., '30m', '2h')"
+        },
+        "timeBlock": {
+          "type": ["string", "null"],
+          "description": "Scheduled time block (e.g., '09:00-10:00')"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category for grouping tasks"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tags for filtering and organization"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this task was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this task was last updated"
+        },
+        "completion": {
+          "$ref": "#/$defs/completion"
+        }
+      }
+    },
+    "completion": {
+      "type": "object",
+      "description": "Completion details, populated when task is marked complete",
+      "required": ["submittedAt"],
+      "properties": {
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the user reported completion (automatic)"
+        },
+        "startedAt": {
+          "type": "string",
+          "description": "When the user started working on this task"
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "When the user finished the task"
+        },
+        "timeSpent": {
+          "type": "string",
+          "description": "Actual time spent on the task"
+        },
+        "blockers": {
+          "type": "string",
+          "description": "Any blockers encountered during the task"
+        },
+        "proofOfWork": {
+          "type": "string",
+          "description": "Link or filepath showing the result of work"
+        }
+      }
+    }
+  }
+}

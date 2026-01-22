@@ -1,0 +1,10 @@
+{
+  "name": "day-planner",
+  "version": "0.1.0",
+  "description": "Conversational day planner for morning planning, progress tracking, and accountability",
+  "author": {
+    "name": "tgulls"
+  },
+  "keywords": ["productivity", "planning", "tasks", "goals", "time-management"],
+  "repository": "https://github.com/tgulls/day-planner"
+}
